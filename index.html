@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPA & CGPA Calculator</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+  <div class="app-container">
+
+    <header class="hero">
+      <div>
+        <p class="tag">STUDENT ACADEMIC PLANNER</p>
+        <h1>GPA & CGPA Calculator</h1>
+        <p class="subtitle">
+          Add subjects, calculate semester GPA, track running CGPA,
+          and simulate future subject grades semester by semester.
+        </p>
+      </div>
+
+      <button id="themeBtn" class="theme-btn">🌙 Dark</button>
+    </header>
+
+    <section class="summary-grid">
+      <div class="summary-card">
+        <span>Current Semester GPA</span>
+        <h2 id="semesterGpa">0.00</h2>
+        <p>Based on current semester subjects</p>
+      </div>
+
+      <div class="summary-card">
+        <span>Running CGPA</span>
+        <h2 id="runningCgpa">0.00</h2>
+        <p>Across all saved semesters</p>
+      </div>
+
+      <div class="summary-card">
+        <span>Total Credits</span>
+        <h2 id="totalCredits">0</h2>
+        <p>Completed academic credits</p>
+      </div>
+    </section>
+
+    <main class="main-grid">
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">CURRENT SEMESTER</p>
+            <h2>Subject Calculator</h2>
+          </div>
+
+          <button id="addSubjectBtn" class="primary-btn">
+            + Add Subject
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Credits</th>
+                <th>Grade</th>
+                <th>Points</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody id="subjectBody"></tbody>
+          </table>
+        </div>
+
+        <div class="semester-result">
+          <div>
+            <span>Semester Credits</span>
+            <strong id="semesterCredits">0</strong>
+          </div>
+
+          <div>
+            <span>Semester GPA</span>
+            <strong id="semesterGpaBottom">0.00</strong>
+          </div>
+        </div>
+
+        <button id="saveSemesterBtn" class="save-btn">
+          Save Semester to CGPA
+        </button>
+      </section>
+
+      <aside class="panel history-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">ACADEMIC HISTORY</p>
+            <h2>Saved Semesters</h2>
+          </div>
+        </div>
+
+        <div id="semesterHistory" class="semester-history">
+          <p class="empty-message">No semesters saved yet.</p>
+        </div>
+
+        <button id="clearHistoryBtn" class="danger-btn">
+          Clear History
+        </button>
+      </aside>
+
+    </main>
+
+    <section class="panel what-if-panel">
+      <div class="panel-header">
+        <div>
+          <p class="section-label">WHAT IF MODE</p>
+          <h2>Future Semester Subject Simulator</h2>
+          <p class="small-text">
+            Add future semesters and simulate each subject using
+            credits and expected grades. GPA is calculated separately
+            for every future semester.
+          </p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="whatIfToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="whatIfContent" class="what-if-content hidden">
+
+        <div class="future-actions">
+          <button id="addFutureSemesterBtn" class="primary-btn">
+            + Add Future Semester
+          </button>
+        </div>
+
+        <div id="futureSemestersContainer"></div>
+
+        <div class="projection-card">
+          <div>
+            <span>Current CGPA</span>
+            <strong id="projectionCurrent">0.00</strong>
+          </div>
+
+          <div class="arrow">→</div>
+
+          <div>
+            <span>Projected Graduation CGPA</span>
+            <strong id="projectedCgpa">0.00</strong>
+          </div>
+        </div>
+
+        <p id="projectionMessage" class="projection-message"></p>
+      </div>
+    </section>
+
+    <footer>
+      Built with HTML, CSS & JavaScript
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
